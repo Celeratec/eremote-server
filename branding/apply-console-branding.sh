@@ -1,7 +1,7 @@
 #!/bin/sh
 # Patch Pro console static files inside the running hbbs container filesystem.
-# Safe to re-run after image upgrades (hashes in index.html may change; we only
-# rewrite title/favicon/logo paths that stay stable).
+# Safe to re-run after image upgrades (asset hashes may change; we rewrite
+# stable branding strings and logo/favicon files).
 
 set -eu
 
@@ -23,16 +23,15 @@ if [ -f "$BRAND/logo.png" ]; then
   cp -f "$BRAND/logo.png" "$STATIC/logo.png" 2>/dev/null || true
 fi
 
-if [ -f "$STATIC/index.html" ]; then
-  # Title shown in the browser tab
-  sed -i 's|<title>RustDesk Console</title>|<title>eRemote Console</title>|' "$STATIC/index.html" || true
-  sed -i 's|<title>RustDesk</title>|<title>eRemote</title>|' "$STATIC/index.html" || true
-fi
-
-# Web client apple title if present
-if [ -f "$STATIC/web/index.html" ]; then
-  sed -i 's|content="RustDesk"|content="eRemote"|g' "$STATIC/web/index.html" || true
-  sed -i 's|<title>.*</title>|<title>eRemote</title>|' "$STATIC/web/index.html" || true
-fi
+# Rename console product strings everywhere they appear in HTML/JS.
+# (Pro SPA hardcodes "RustDesk Console" in bundles; replace in place.)
+find "$STATIC" \( -name '*.html' -o -name '*.js' \) -type f 2>/dev/null | while read -r f; do
+  # Prefer busybox/gnu sed -i without backup
+  sed -i \
+    -e 's/RustDesk Console/eRemote Console/g' \
+    -e 's/<title>RustDesk<\/title>/<title>eRemote<\/title>/g' \
+    -e 's/content="RustDesk"/content="eRemote"/g' \
+    "$f" 2>/dev/null || true
+done
 
 echo "eRemote console branding applied"
