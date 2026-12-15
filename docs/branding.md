@@ -8,7 +8,7 @@ as **eRemote** / **Cortalis** using supported hooks and light static overlays.
 | Surface | How |
 |---------|-----|
 | Self-hosted **web client** (`/web`) | `data/custom.txt` + `data/icon.png` (official Pro feature ≥ 1.7.2) |
-| **Web console** tab title / favicon / logo | Overlay files + `branding/apply-console-branding.sh` |
+| **Web console** name / tab title / favicon / logo | Overlay + string replace (`RustDesk Console` → `eRemote Console`) via `apply-console-branding.sh` |
 | **Native clients** | Pro console → Custom Client generator (name, icon, logo, server/API) using eRemote assets |
 | Docker / docs | This repo’s Compose + README |
 
