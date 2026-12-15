@@ -9,9 +9,14 @@ services:
   hbbs:
     container_name: eremote-hbbs
     image: docker.io/rustdesk/rustdesk-server-pro:latest
-    command: hbbs
+    command: >
+      sh -c "sh /branding/apply-console-branding.sh;
+             exec hbbs"
     volumes:
       - ./data:/root
+      - ./branding/custom.txt:/root/custom.txt:ro
+      - ./branding/icon.png:/root/icon.png:ro
+      - ./branding:/branding:ro
     ports:
       - "21114:21114"
       - "21115:21115"
