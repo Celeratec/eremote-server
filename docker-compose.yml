@@ -6,15 +6,20 @@
 # start is admin / test1234 — change immediately.
 #
 # Host networking is required on Linux for reliable Pro licensing.
-# See docs/deploy-ec2.md and docs/migrate-oss-to-pro.md
+# Branding: see docs/branding.md (custom.txt + console overlays)
 
 services:
   hbbs:
     container_name: eremote-hbbs
     image: docker.io/rustdesk/rustdesk-server-pro:latest
-    command: hbbs
+    command: >
+      sh -c "sh /branding/apply-console-branding.sh;
+             exec hbbs"
     volumes:
       - ./data:/root
+      - ./branding/custom.txt:/root/custom.txt:ro
+      - ./branding/icon.png:/root/icon.png:ro
+      - ./branding:/branding:ro
     network_mode: "host"
     depends_on:
       - hbbr

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="eRemote">
+  <!-- Cortalis shield / keyhole mark for Pro console -->
+  <rect width="128" height="128" fill="#0b1220"/>
+  <path fill="none" stroke="#009CDE" stroke-width="8" stroke-linejoin="round"
+        d="M64 18 L98 30 V62 C98 88 80 106 64 114 C48 106 30 88 30 62 V30 Z"/>
+  <path fill="#F5F7FA"
+        d="M64 44 c-7 0-12 5-12 12 0 5 3 9 7 11 l-7 22 h24 l-7-22 c4-2 7-6 7-11 0-7-5-12-12-12z"/>
+</svg>

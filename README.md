@@ -61,11 +61,22 @@ Configure eRemote clients with:
 2. **Key** — contents of `data/id_ed25519.pub`
 3. **API Server** — `https://your-server` or `http://your-server:21114`
 
+## Branding (Cortalis / eRemote)
+
+Pro images ship as RustDesk Server Pro. This repo brands:
+
+- Web client via `branding/custom.txt` + `branding/icon.png` (mounted into `./data`)
+- Console tab title / favicon / logo via `branding/apply-console-branding.sh` on hbbs start
+
+See [docs/branding.md](docs/branding.md). Use the Pro **Custom Client** generator with the
+same icon/logo for native eRemote installers.
+
 ## Documentation
 
 - [EC2 deploy](docs/deploy-ec2.md)
 - [OSS → Pro migration](docs/migrate-oss-to-pro.md)
 - [Cutover drill (Ninja-down)](docs/cutover-drill.md)
+- [Branding](docs/branding.md)
 - [Setup notes](EREMOTE_SETUP.md)
 
 ## Legacy OSS build

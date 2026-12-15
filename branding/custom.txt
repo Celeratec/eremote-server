@@ -1,0 +1,10 @@
+# eRemote Server Pro — self-hosted web client branding (Cortalis)
+# Place alongside icon.png in the Pro data/working directory (/root in Docker).
+# Docs: https://github.com/rustdesk/rustdesk/wiki/FAQ#how-to-customize-self-hosted-web-client
+
+app-name=eRemote
+theme=light
+
+# Optional controlling-side defaults for the web client:
+# hide-network-settings=N
+# disable-ab=N

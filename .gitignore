@@ -47,3 +47,6 @@ logs/
 # Backup files
 *.bak
 *.backup
+/data/
+# Keep branding templates tracked; ignore local overrides if added later
+branding/local/
