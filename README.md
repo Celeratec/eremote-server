@@ -1,98 +1,93 @@
 # eRemote Server
 
-**A custom deployment of RustDesk Server by [Celeratec](https://celeratec.com)**
+**RustDesk Server Pro deployment for [Cortalis](https://example.com) — product name: eRemote**
 
-[![Build eRemote Server](https://github.com/Celeratec/eremote-server/actions/workflows/build-eremote.yml/badge.svg)](https://github.com/Celeratec/eremote-server/actions/workflows/build-eremote.yml)
+eRemote Server is Cortalis's self-hosted remote desktop infrastructure. Production
+runtime uses official **[RustDesk Server Pro](https://rustdesk.com/pricing)** images
+(licensed), not the open-source hbbs/hbbr build formerly published from this repo.
 
-eRemote Server is Celeratec's self-hosted remote desktop infrastructure, built on the open-source [RustDesk Server](https://github.com/rustdesk/rustdesk-server). It provides secure, private remote access for managed service providers (MSPs) and enterprises.
+## What you get
 
-## What is eRemote?
+| Component | Role |
+|-----------|------|
+| `hbbs` | ID / rendezvous + Pro API & web console |
+| `hbbr` | Relay when P2P is unavailable |
+| Web console | Device directory, users, groups (port **21114**) |
 
-eRemote is Celeratec's branded remote desktop solution, offering:
+This is the Control-style console techs use when NinjaOne is unavailable.
 
-- **Self-hosted infrastructure** – Full control over your data and connections
-- **Private relay servers** – No third-party dependencies
-- **Secure communications** – End-to-end encrypted connections
-- **MSP-ready** – Designed for managing multiple client endpoints
-
-## Architecture
-
-eRemote Server consists of two services:
-
-| Service | Port | Description |
-|---------|------|-------------|
-| `hbbs` | 21115-21116, 21118 | ID/Rendezvous server – handles device registration and connection brokering |
-| `hbbr` | 21117, 21119 | Relay server – relays traffic when direct P2P connection isn't possible |
-
-## Quick Start
-
-### Using Docker Compose (Recommended)
+## Quick start (Docker Compose)
 
 ```bash
 git clone https://github.com/Celeratec/eremote-server.git
 cd eremote-server
+mkdir -p data
+docker compose pull
 docker compose up -d
 ```
 
-### Required Ports
+On Linux (EC2), [`docker-compose.yml`](docker-compose.yml) uses `network_mode: host`
+(required for reliable Pro licensing). For lab-only port mapping, see
+[`docker-compose.port-map.yml`](docker-compose.port-map.yml).
 
-Ensure these ports are open on your firewall:
+### Ports
 
-| Port | Protocol | Service | Description |
-|------|----------|---------|-------------|
-| 21115 | TCP | hbbs | NAT type test |
-| 21116 | TCP/UDP | hbbs | ID registration and heartbeat |
-| 21117 | TCP | hbbr | Relay |
-| 21118 | TCP | hbbs | WebSocket (web client) |
-| 21119 | TCP | hbbr | WebSocket relay |
+| Port | Protocol | Description |
+|------|----------|-------------|
+| 21114 | TCP | Pro web console / API |
+| 21115 | TCP | NAT type test |
+| 21116 | TCP/UDP | ID registration / heartbeat |
+| 21117 | TCP | Relay |
+| 21118 | TCP | WebSocket |
+| 21119 | TCP | WebSocket relay |
 
-### Get Your Public Key
-
-After starting the server, retrieve your public key for client configuration:
+### Public key
 
 ```bash
 cat data/id_ed25519.pub
 ```
 
-## Client Configuration
+### Console
 
-Configure eRemote/RustDesk clients with:
+- URL: `http://<server-ip>:21114` (put HTTPS in front for production)
+- Default login (change immediately): `admin` / `test1234`
+- Apply your Pro license in the console
 
-1. **ID Server**: `your-server-ip:21116`
-2. **Relay Server**: `your-server-ip:21117`
-3. **Key**: Contents of `data/id_ed25519.pub`
+### Client settings
 
-## Building from Source
+Configure eRemote clients with:
 
-```bash
-cargo build --release
-```
-
-This produces three binaries in `target/release/`:
-
-- `hbbs` – eRemote ID/Rendezvous server
-- `hbbr` – eRemote Relay server
-- `rustdesk-utils` – CLI utilities
-
-## Based on RustDesk
-
-eRemote Server is built on [RustDesk Server](https://github.com/rustdesk/rustdesk-server), an open-source remote desktop server. We maintain this fork to:
-
-- Integrate with Celeratec's CI/CD pipeline
-- Deploy to our private AWS ECR registry
-- Provide MSP-specific configurations
-
-For the upstream project, visit [rustdesk.com](https://rustdesk.com).
+1. **ID Server** — `your-server:21116` (or host only; client adds default port)
+2. **Key** — contents of `data/id_ed25519.pub`
+3. **API Server** — `https://your-server` or `http://your-server:21114`
 
 ## Documentation
 
-- [eRemote Setup Guide](EREMOTE_SETUP.md) – Detailed MSP deployment guide
-- [RustDesk Documentation](https://rustdesk.com/docs/en/self-host/) – Upstream documentation
+- [EC2 deploy](docs/deploy-ec2.md)
+- [OSS → Pro migration](docs/migrate-oss-to-pro.md)
+- [Cutover drill (Ninja-down)](docs/cutover-drill.md)
+- [Setup notes](EREMOTE_SETUP.md)
+
+## Legacy OSS build
+
+Building hbbs/hbbr from this repository's Rust sources / Dockerfile is **legacy**.
+Do not deploy the ECR OSS image to production after Pro cutover. The GitHub Actions
+workflow that builds that image is retained only for historical/reference use until
+removed.
+
+## Related
+
+- [eRemote client](https://github.com/Celeratec/eRemote)
+- [RustDesk Server Pro docs](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/)
 
 ## License
 
-This project is licensed under the same terms as RustDesk Server. See [LICENSE](LICENSE) for details.
+RustDesk Server Pro is commercial software from RustDesk. This repository provides
+Cortalis deployment configuration and documentation. See upstream Pro terms for the
+server binaries. OSS sources remaining in-tree follow their original licenses (see
+[LICENSE](LICENSE)).
 
 ---
 
-**Maintained by [Celeratec](https://celeratec.com)** – IT Solutions for Modern Businesses
+**Maintained for Cortalis** — eRemote remote support platform  
+Website: placeholder (update when Cortalis domain is live)
