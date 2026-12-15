@@ -1,40 +1,30 @@
-# eRemote Server by Celeratec
+# eRemote Server Pro by Cortalis
 # https://github.com/Celeratec/eremote-server
-# Based on RustDesk Server
-
-version: '3'
-
-networks:
-  eremote-net:
-    external: false
+# Runtime: official RustDesk Server Pro images (licensed)
+#
+# Requires a RustDesk Server Pro license. Default console login after first
+# start is admin / test1234 — change immediately.
+#
+# Host networking is required on Linux for reliable Pro licensing.
+# See docs/deploy-ec2.md and docs/migrate-oss-to-pro.md
 
 services:
   hbbs:
     container_name: eremote-hbbs
-    ports:
-      - 21115:21115
-      - 21116:21116
-      - 21116:21116/udp
-      - 21118:21118
-    image: 752681609007.dkr.ecr.us-east-1.amazonaws.com/eremote-server:latest
-    command: hbbs -r 44.193.201.152:21117
+    image: docker.io/rustdesk/rustdesk-server-pro:latest
+    command: hbbs
     volumes:
       - ./data:/root
-    networks:
-      - eremote-net
+    network_mode: "host"
     depends_on:
       - hbbr
     restart: unless-stopped
 
   hbbr:
     container_name: eremote-hbbr
-    ports:
-      - 21117:21117
-      - 21119:21119
-    image: 752681609007.dkr.ecr.us-east-1.amazonaws.com/eremote-server:latest
+    image: docker.io/rustdesk/rustdesk-server-pro:latest
     command: hbbr
     volumes:
       - ./data:/root
-    networks:
-      - eremote-net
+    network_mode: "host"
     restart: unless-stopped
